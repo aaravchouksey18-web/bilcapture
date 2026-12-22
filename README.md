@@ -1,0 +1,51 @@
+# Bilcapture
+
+A research prototype for following bilirubin trends in Gilbert syndrome with blue and green light, plus the study of when averaging readings stops helping.
+
+![Top of the Rev C board](docs/board_top.png)
+
+> **Design and simulation only.** No board has been built, there is no firmware for Rev C yet, and nothing has been tested on tissue or people. Not a medical device. Do not use it on people: the LEDs need an eye-safety assessment (IEC 62471) first.
+
+## The idea
+Bilirubin is yellow, so it absorbs blue light and leaves green almost alone. The ratio of blue to green light coming back follows bilirubin, and anything that dims both colours cancels out.
+
+Averaging readings removes random noise, but not a lasting change in the blue/green balance. For `k` averaged readings the gain is gone, on average over calibrations, once the balance has shifted by
+
+```
+|ln(1 + mismatch)| = noise of one reading x sqrt(1 - 1/k)
+```
+
+In our model that is about 1.4 % for 8 readings. The slope that turns the ratio into mg/dL is not needed.
+
+![Break-even plot](simulation/figures/fig_breakeven.png)
+
+## What is here
+| Folder | Contents |
+|---|---|
+| `hardware/rev_c` | Full instrument board, 70 x 45 mm, 4 layers: USB-C, Li-ion charging and protection, ESP32-C3, blue and green LED drivers, colour sensor. KiCad 10 |
+| `hardware/rev_b` | Passive sensor board without LEDs, and its bench fixture |
+| `firmware/rev_b_raw_counts` | Raw-count firmware for Rev B, a PC-side checker, and tests that need no hardware |
+| `simulation` | The main study, a second program written separately to check it, results and plots |
+
+![Rev C circuit](docs/circuit.png)
+
+## Run the simulation
+```
+python3 simulation/analysis/main_study.py
+uv run --no-project --with numpy python simulation/analysis/independent_check.py
+uv run --no-project --with numpy --with matplotlib python simulation/figures/make_results.py
+```
+
+## Status
+| Item | State |
+|---|---|
+| Break-even rule, checked with two programs | done |
+| Rev B and Rev C boards drawn, 0 rule errors in KiCad | done |
+| Boards built | not yet |
+| Rev C firmware | not yet |
+| Bench measurement of noise and mismatch | not yet |
+
+## Authors
+Aarav Chouksey, Ankur Beohar, Devansh Joshi and Divyarth Jain, Department of ECE, VIT Bhopal University.
+
+No licence has been chosen yet, so all rights are reserved. Parts of `hardware/*/lib` and the `.pretty` folders come from the KiCad libraries (CC-BY-SA 4.0 with the KiCad library exception).

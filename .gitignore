@@ -1,0 +1,16 @@
+.DS_Store
+Icon?
+__pycache__/
+*.pyc
+# KiCad
+*.lck
+*.kicad_prl
+*-backups/
+.history/
+fp-info-cache
+_autosave-*
+~*
+# keep drafts of the paper out until it is accepted
+*.docx
+*.tex
+paper/
