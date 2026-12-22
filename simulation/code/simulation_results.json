@@ -1,0 +1,61 @@
+{
+  "E1_ideal_slope_per_mgdl": -0.04529,
+  "E1_ideal_intercept": -0.12136,
+  "E2_cal_slope": -0.04605,
+  "E2_cal_intercept": -0.12027,
+  "E2_cal_R2": 0.96367,
+  "E3_repeatability_CoV_pct": {
+    "1_mgdL": 1.391,
+    "3_mgdL": 1.384,
+    "5_mgdL": 1.37
+  },
+  "E4_resolution_vs_jitter_mgdl": {
+    "0.5%": 0.178,
+    "1.0%": 0.309,
+    "2.0%": 0.595,
+    "3.0%": 0.917
+  },
+  "E5_ambient_ablation": {
+    "without_sub": {
+      "bias_pct": 7.696,
+      "CoV_pct": 1.819
+    },
+    "with_sub": {
+      "bias_pct": -0.056,
+      "CoV_pct": 1.391
+    }
+  },
+  "E6_resolution_vs_averaging_mgdl": {
+    "1": 0.319,
+    "2": 0.225,
+    "4": 0.158,
+    "8": 0.116
+  },
+  "E7_driver_comparison": {
+    "Proposed_OpAmp_MOSFET_0.5pct": {
+      "resolution_mgdl": 0.176,
+      "CoV_pct": 0.81
+    },
+    "Naive_NPN_Res_15pct_bat_swing": {
+      "resolution_mgdl": 4.799,
+      "CoV_pct": 22.52
+    }
+  },
+  "E8_IEC62471": {
+    "E_irradiance_Wm2": 12.5,
+    "H_pulse_Jm2": 0.1875,
+    "IEC_exempt_exposure_limit_Jm2": 100.0,
+    "safety_margin_factor": 533.3
+  },
+  "E9_power_budget": {
+    "energy_per_scan_mAs": 72.84,
+    "energy_per_scan_mAh": 0.02023,
+    "usable_capacity_mAh": 440.0,
+    "sleep_14d_mAh": 16.8,
+    "estimated_scans_per_charge": 20917
+  },
+  "E10_pcb_vs_breadboard": {
+    "PCB_plus_eyecup_R2": 0.98202,
+    "Breadboard_R2": 0.84794
+  }
+}

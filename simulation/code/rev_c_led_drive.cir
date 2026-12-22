@@ -1,0 +1,49 @@
+* both channels, shared reference
+.model BSS NMOS(LEVEL=1 VTO=1.2 KP=0.35 RD=1 RS=0.1)
+.model DLED D(IS=5e-15 N=4.2 RS=5)
+VWIN win 0 PULSE(0 3.25 1m 10n 10n 47m 300m)
+R20 win vref2 1k
+BZ vref2 0 I = v(vref2)>2.5 ? (v(vref2)-2.5)/0.5 : 60u*v(vref2)/2.5
+R21 vref2 vset 11.5k
+R22 vset 0 1k
+C19 vset 0 100n
+VL vled 0 4.82
+
+Rb1 vset refb 100k
+Cb1 refb 0 1n
+MbQ refb offb 0 0 BSS
+Db vled kb DLED
+MbS kb gb sb sb BSS
+RbS sb 0 10
+BbO o1b 0 V = min(3.28, max(0.01, 1e5*(v(refb)-v(sb))))
+RbP o1b o2b 500
+CbP o2b 0 1n
+RbG o2b gb 100
+CbG gb 0 27p
+VOFFb offb 0 PWL(0 3.3 3m 3.3 3.001m 0 20m 0 20.001m 3.3)
+
+
+Rg1 vset refg 100k
+Cg1 refg 0 1n
+MgQ refg offg 0 0 BSS
+Dg vled kg DLED
+MgS kg gg sg sg BSS
+RgS sg 0 10
+BgO o1g 0 V = min(3.28, max(0.01, 1e5*(v(refg)-v(sg))))
+RgP o1g o2g 500
+CgP o2g 0 1n
+RgG o2g gg 100
+CgG gg 0 27p
+VOFFg offg 0 PWL(0 3.3 24m 3.3 24.001m 0)
+
+.control
+tran 20u 90m
+let ib=v(sb)/10
+let ig=v(sg)/10
+meas tran blue avg ib from=8m to=19m
+meas tran green avg ig from=29m to=45m
+meas tran settle when ib=0.0198 rise=1
+meas tran greenafter avg ig from=60m to=89m
+meas tran blueoff avg ib from=29m to=45m
+.endc
+.end

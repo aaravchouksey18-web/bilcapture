@@ -1,0 +1,94 @@
+* Bilcapture Complete Analog/Power/LED Driver Circuit Simulation (ngspice)
+* Proposed Design: Dual Op-Amp (MCP6002) + Low-Rds(on) MOSFET (IRLML2502) Constant-Current Sink
+* vs. Baseline Naive NPN + Series Resistor Switch
+
+* --- Device Models ---
+.model QNPN NPN(IS=1e-14 BF=200 VAF=100 IKF=0.3 RC=0.5 RE=0.2 RB=10 CJE=8p CJC=4p TF=0.3n)
+.model NMOS_SW NMOS(LEVEL=1 VTO=1.0 KP=12.0 RD=0.03 RS=0.03 CBD=40p CBS=40p)
+* InGaN 460nm Blue LED: Vf ~ 3.05V @ 20mA (Is*exp(Vf/(N*Vt)) = 0.02 -> N=4.0, Is=5e-15, Rs=3.0)
+.model LED_BLUE D(IS=5e-15 N=4.0 RS=3.0 BV=5 IBV=10u CJO=15p)
+* InGaN 520nm Green LED: Vf ~ 2.95V @ 20mA
+.model LED_GREEN D(IS=1.2e-14 N=4.0 RS=3.0 BV=5 IBV=10u CJO=15p)
+.model SW_OPEN_DRAIN SW(RON=12 ROFF=100MEG VT=1.65 VH=0.1)
+
+* --- Power Supply: LiPo Battery (3.7V nominal, 0.08 ohm ESR) & 3.3V LDO (AP2112K-3.3) ---
+V_BAT_SRC vbat_int 0 DC 3.7
+R_BAT_ESR vbat_int vbat 0.08
+C_BAT vbat 0 22u IC=3.7
+
+* Behavioral 3.3V LDO (dropout ~0.22V)
+B_LDO vdd_raw 0 V = min(3.30, max(0, v(vbat) - 0.22))
+R_LDO vdd_raw vdd 0.15
+C_VDD vdd 0 10u IC=3.3
+
+* --- 1. Baseline Naive Driver (NPN + 22 ohm series resistor) ---
+V_GPIO_NAIVE gpio_naive 0 PULSE(0 3.3 5m 10u 10u 15m 100m)
+D_NAIVE vbat n_naive_c LED_BLUE
+R_NAIVE_LIM n_naive_c n_naive_col 22
+Q_NAIVE n_naive_col n_naive_b 0 QNPN
+R_NAIVE_B gpio_naive n_naive_b 1k
+
+* --- 2. Proposed Op-Amp + MOSFET Constant-Current Driver (Blue 460nm, GPIO4) ---
+* 15ms pulse (t=5ms to 20ms). Vref = 3.3V * 1k / (15k + 1k) = 0.20625V -> Iled = 0.20625V / 10 = 20.6mA
+V_GPIO4 gpio4 0 PULSE(0 3.3 5m 10u 10u 15m 100m)
+R_REF_B1 gpio4 n_ref_b 15k
+R_REF_B2 n_ref_b 0 1k
+C_REF_B n_ref_b 0 100p
+* Behavioral MCP6002 Op-Amp (gain=100k, rail-to-rail 0 to VDD, 1MHz GBW slew via RC)
+B_OPA_B n_opa_b_raw 0 V = min(v(vdd), max(0, 1e5 * (v(n_ref_b) - v(n_blue_s))))
+R_OPA_B n_opa_b_raw n_blue_g 100
+C_OPA_B n_blue_g 0 1n
+M_BLUE n_blue_d n_blue_g n_blue_s n_blue_s NMOS_SW
+R_SENSE_B n_blue_s 0 10
+D_BLUE vbat n_blue_d LED_BLUE
+
+* --- 3. Proposed Op-Amp + MOSFET Constant-Current Driver (Green 520nm, GPIO5) ---
+* 15ms pulse (t=25ms to 40ms, 5ms dead-time after blue)
+V_GPIO5 gpio5 0 PULSE(0 3.3 25m 10u 10u 15m 100m)
+R_REF_G1 gpio5 n_ref_g 15k
+R_REF_G2 n_ref_g 0 1k
+C_REF_G n_ref_g 0 100p
+B_OPA_G n_opa_g_raw 0 V = min(v(vdd), max(0, 1e5 * (v(n_ref_g) - v(n_green_s))))
+R_OPA_G n_opa_g_raw n_green_g 100
+C_OPA_G n_green_g 0 1n
+M_GREEN n_green_d n_green_g n_green_s n_green_s NMOS_SW
+R_SENSE_G n_green_s 0 10
+D_GREEN vbat n_green_d LED_GREEN
+
+* --- 4. Pushbutton Hardware Debounce (GPIO2) ---
+R_BTN_PU vdd btn_node 10k
+C_BTN btn_node 0 100n IC=3.3
+S_BTN btn_node 0 btn_act 0 SW_OPEN_DRAIN
+V_BTN_ACT btn_act 0 PULSE(0 3.3 10m 1u 1u 5m 100m)
+
+* I2C RC timing has its own bench model: i2c_check.cir.
+* Run either deck from the desired output directory (wrdata is relative).
+
+.control
+set filetype=ascii
+
+* A. Transient: Full 45ms scan sequence (Blue 5-20ms, Green 25-40ms)
+tran 50u 45m
+let i_blue = v(n_blue_s)/10
+let i_green = v(n_green_s)/10
+let i_naive = (v(n_naive_c) - v(n_naive_col))/22
+meas tran i_blue_avg AVG i_blue FROM=6m TO=19m
+meas tran i_green_avg AVG i_green FROM=26m TO=39m
+meas tran i_naive_avg AVG i_naive FROM=6m TO=19m
+meas tran t_rise_blue TRIG i_blue VAL=0.002 RISE=1 TARG i_blue VAL=0.018 RISE=1
+meas tran t_fall_blue TRIG i_blue VAL=0.018 FALL=1 TARG i_blue VAL=0.002 FALL=1
+meas tran v_bat_min MIN v(vbat) FROM=5m TO=40m
+meas tran v_dd_min MIN v(vdd) FROM=5m TO=40m
+wrdata tran_pulses.txt v(gpio4) v(gpio5) i_blue i_green i_naive v(vbat) v(vdd)
+
+* B. DC Sweep: LiPo discharge (3.3V to 4.2V) with LEDs ON
+alter V_GPIO4 DC 3.3
+alter V_GPIO_NAIVE DC 3.3
+dc V_BAT_SRC 3.3 4.2 0.05
+let i_blue_dc = v(n_blue_s)/10
+let i_naive_dc = (v(n_naive_c) - v(n_naive_col))/22
+wrdata dc_vbat_sweep.txt i_blue_dc i_naive_dc v(vdd)
+
+quit
+.endc
+.end
