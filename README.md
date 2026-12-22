@@ -36,6 +36,8 @@ uv run --no-project --with numpy python simulation/analysis/independent_check.py
 uv run --no-project --with numpy --with matplotlib python simulation/figures/make_results.py
 ```
 
+The Rev B raw-count acquisition and host checks can also be exercised without hardware: `sh firmware/rev_b_raw_counts/tests/run_offline.sh` (requires a C++17 compiler and Python 3). The script uses synthetic inputs and is separate from the optical model; passing it does not establish measurement accuracy, eye safety or clinical performance.
+
 ## Status
 | Item | State |
 |---|---|
