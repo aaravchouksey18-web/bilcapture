@@ -48,4 +48,6 @@ uv run --no-project --with numpy --with matplotlib python simulation/figures/mak
 ## Authors
 Aarav Chouksey, Ankur Beohar, Devansh Joshi and Divyarth Jain, Department of ECE, VIT Bhopal University.
 
+This repository preserves the history of the [original collaborative project](https://github.com/divyarthjain/bilcapture). All four authors retain credit for the study.
+
 No licence has been chosen yet, so all rights are reserved. Parts of `hardware/*/lib` and the `.pretty` folders come from the KiCad libraries (CC-BY-SA 4.0 with the KiCad library exception).
