@@ -1,0 +1,9 @@
+Reference,Quantity,Manufacturer,Part_number,Value_or_role,Status
+U2,1,ams OSRAM,TCS34725FN,RGB clear sensor bare FN6,Legacy lifecycle risk; footprint source-reviewed; not procured
+C1,1,KEMET,C0805C104K5RACTU,100nF 50V X7R 10% 0805,Selected; local100nF decoupling; actual DC bias/transient untested
+C2,1,KEMET,C0805C105K4RACTU,1uF 16V X7R 10% 0805,Selected; local bulk decoupling; actual DC bias/transient untested
+R7 R8,2,Panasonic,ERJ6ENF2201V,2.2kohm 1% 0.125W 0805,Selected; no external parallel pullups assumed
+J3,1,Samtec,TSW-108-07-G-S,8-way 2.54mm vertical male header,Unkeyed; 1.02mm drill design assumption; actual assembly unqualified
+External controller,1,Espressif,ESP32-C3-DevKitM-1-N4X,USB-only OFFBOARD controller,Family pin map evidence; actual variant board revision gate
+External socket candidate,1,Samtec,SSW-108-02-G-S,8-way mating PCB-tail socket candidate,Not a finished qualified harness; orientation and strain relief gate
+H1-H4,4,Not applicable,2.7mm NPTH,M2.5 hardware reservation,See mechanical actual screw and nut selections; no part inferred
