@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+<title id="title">What averaging can’t fix</title><desc id="desc">Saved optical simulation: the median error for eight averaged scans rises with persistent blue/green imbalance. The single-scan reference has no imbalance.</desc>
+<rect x="0" y="0" width="960" height="430" fill="#F5F0E5" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="9" height="430" fill="#A44F32" stroke="none" stroke-width="1"/>
+<text x="30" y="32" fill="#A44F32" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="14" text-anchor="start">BILCAPTURE  /  OPTICAL INSTRUMENTATION</text>
+<line x1="30" y1="44" x2="930" y2="44" stroke="#302B26" stroke-width="1"/>
+<text x="30" y="93" fill="#302B26" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="39" text-anchor="start">What averaging can’t fix</text>
+<text x="32" y="123" fill="#302B26" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Averaging eight scans reduces noise. A persistent shift in the blue-to-green ratio survives.</text>
+<line x1="31" y1="140" x2="929" y2="140" stroke="#C7BCAB" stroke-width="1"/>
+<line x1="31" y1="384" x2="929" y2="384" stroke="#C7BCAB" stroke-width="1"/>
+<text x="58" y="166" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="start">MEDIAN MODEL ERROR  /  mg/dL</text>
+<line x1="81" y1="326" x2="495" y2="326" stroke="#C7BCAB" stroke-width="1"/>
+<text x="70" y="331" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="end">0.0</text>
+<line x1="81" y1="284.4" x2="495" y2="284.4" stroke="#C7BCAB" stroke-width="1"/>
+<text x="70" y="289.4" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="end">0.4</text>
+<line x1="81" y1="242.8" x2="495" y2="242.8" stroke="#C7BCAB" stroke-width="1"/>
+<text x="70" y="247.8" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="end">0.8</text>
+<line x1="81" y1="201.2" x2="495" y2="201.2" stroke="#C7BCAB" stroke-width="1"/>
+<text x="70" y="206.2" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="end">1.2</text>
+<line x1="82" y1="326" x2="82" y2="332" stroke="#302B26" stroke-width="1"/>
+<text x="82" y="349" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="middle">-5%</text>
+<line x1="287" y1="326" x2="287" y2="332" stroke="#302B26" stroke-width="1"/>
+<text x="287" y="349" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="middle">0%</text>
+<line x1="492" y1="326" x2="492" y2="332" stroke="#302B26" stroke-width="1"/>
+<text x="492" y="349" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="middle">+5%</text>
+<text x="283" y="369" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="middle">Persistent ratio mismatch</text>
+<line x1="82" y1="288.95456754713837" x2="495" y2="288.95456754713837" stroke="#747C48" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="82.00,199.62 86.10,202.24 90.20,204.85 94.30,207.40 98.40,209.91 102.50,212.49 106.60,215.02 110.70,217.51 114.80,220.01 118.90,222.50 123.00,225.06 127.10,227.62 131.20,230.08 135.30,232.53 139.40,234.97 143.50,237.43 147.60,239.86 151.70,242.27 155.80,244.64 159.90,247.04 164.00,249.57 168.10,252.00 172.20,254.52 176.30,257.04 180.40,259.51 184.50,261.94 188.60,264.31 192.70,266.74 196.80,269.16 200.90,271.54 205.00,273.97 209.10,276.39 213.20,278.75 217.30,281.08 221.40,283.43 225.50,285.74 229.60,288.04 233.70,290.29 237.80,292.56 241.90,294.77 246.00,296.99 250.10,299.07 254.20,301.04 258.30,303.03 262.40,304.96 266.50,306.67 270.60,308.02 274.70,309.19 278.80,310.05 282.90,310.76 287.00,310.97 291.10,310.92 295.20,310.74 299.30,310.03 303.40,308.91 307.50,307.53 311.60,305.95 315.70,304.35 319.80,302.48 323.90,300.42 328.00,298.42 332.10,296.31 336.20,294.12 340.30,291.91 344.40,289.66 348.50,287.48 352.60,285.25 356.70,282.93 360.80,280.69 364.90,278.47 369.00,276.23 373.10,273.96 377.20,271.67 381.30,269.38 385.40,267.12 389.50,264.82 393.60,262.53 397.70,260.27 401.80,257.93 405.90,255.55 410.00,253.20 414.10,250.93 418.20,248.64 422.30,246.27 426.40,243.88 430.50,241.49 434.60,239.17 438.70,236.84 442.80,234.51 446.90,232.16 451.00,229.81 455.10,227.46 459.20,225.10 463.30,222.71 467.40,220.29 471.50,217.94 475.60,215.60 479.70,213.26 483.80,210.93 487.90,208.67 492.00,206.41" fill="none" stroke="#A44F32" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="523" y1="159" x2="523" y2="361" stroke="#C7BCAB" stroke-width="1"/>
+<text x="547" y="174" fill="#A44F32" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="start">READING THE CURVES</text>
+<line x1="547" y1="204" x2="581" y2="204" stroke="#A44F32" stroke-width="3.5"/>
+<text x="595" y="210" fill="#302B26" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">Eight scans, shifted ratio</text>
+<line x1="547" y1="237" x2="581" y2="237" stroke="#747C48" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="595" y="243" fill="#302B26" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start">One scan, unshifted reference</text>
+<text x="547" y="292" fill="#302B26" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="38" text-anchor="start">~1.4%</text>
+<text x="547" y="321" fill="#302B26" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="16" text-anchor="start">Persistent mismatch erases the benefit</text>
+<text x="547" y="345" fill="#302B26" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="16" text-anchor="start">relative to that single-scan reference.</text>
+<text x="31" y="411" fill="#302B26" font-family="Menlo, Consolas, monospace" font-weight="500" font-size="13" text-anchor="start">MODEL OUTPUT ONLY   /   No human, tissue or bench measurements</text>
+</svg>

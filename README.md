@@ -2,9 +2,11 @@
 
 A research prototype for following bilirubin trends in Gilbert syndrome with blue and green light, plus the study of when averaging readings stops helping.
 
-![Top of the Rev C board](docs/board_top.png)
-
 > **Design and simulation only.** No board has been built, there is no firmware for Rev C yet, and nothing has been tested on tissue or people. Not a medical device. Do not use it on people: the LEDs need an eye-safety assessment (IEC 62471) first.
+
+![Model error for eight averaged scans versus persistent blue/green imbalance, against a single unshifted scan.](docs/optical-mismatch.svg)
+
+*Source: [saved optical sweep](simulation/analysis/main_study.json). The dashed reference is one scan with **no** mismatch, not one scan at the shifted ratio.*
 
 ## The idea
 Bilirubin is yellow, so it absorbs blue light and leaves green almost alone. The ratio of blue to green light coming back follows bilirubin, and anything that dims both colours cancels out.
@@ -20,6 +22,9 @@ In our model that is about 1.4 % for 8 readings. The slope that turns the ratio 
 ![Break-even plot](simulation/figures/fig_breakeven.png)
 
 ## What is here
+
+![CAD render of the unbuilt Rev C board, top view](docs/board_top.png)
+
 | Folder | Contents |
 |---|---|
 | `hardware/rev_c` | Full instrument board, 70 x 45 mm, 4 layers: USB-C, Li-ion charging and protection, ESP32-C3, blue and green LED drivers, colour sensor. KiCad 10 |
